@@ -1,0 +1,395 @@
+/* ===== GLOBAL RESET & BASE STYLES ===== */
+/* The * selector targets EVERY element on the page */
+* {
+    margin: 0;      /* Removes default spacing outside elements */
+    padding: 0;     /* Removes default spacing inside elements */
+    box-sizing: border-box; /* Makes padding/border count inside the element's width */
+}
+
+/* Body styles - applies to the whole page */
+body {
+    font-family: 'Poppins', sans-serif; /* Uses Poppins font, falls back to sans-serif */
+    background-color: #ffffff;          /* White background */
+    color: #1a1a1a;                     /* Dark gray text color */
+    line-height: 1.6;                   /* Space between lines of text */
+}
+
+/* ===== CONTAINER ===== */
+/* Centers content and gives it a max width so it doesn't stretch too wide */
+.container {
+    max-width: 1200px;  /* Stops growing at 1200px */
+    margin: 0 auto;     /* Centers the container horizontally */
+    padding: 0 20px;    /* Adds 20px space on left and right */
+}
+
+/* ===== NAVIGATION BAR ===== */
+/* The dark bar at the top of the page */
+.navbar {
+    background-color: #000000;  /* Black background */
+    padding: 15px 0;            /* 15px space top and bottom */
+    position: sticky;           /* Sticks to top when scrolling */
+    top: 0;                     /* Sticks at the very top */
+    z-index: 100;               /* Stays above other elements */
+}
+
+/* Flexbox container for nav items - arranges items in a row */
+.nav-container {
+    display: flex;          /* Enables Flexbox (arranges children in a row) */
+    justify-content: space-between; /* Pushes logo left, links right */
+    align-items: center;    /* Centers items vertically */
+}
+
+/* Nike logo text styling */
+.logo h1 {
+    color: #ffffff;         /* White text */
+    font-size: 28px;        /* Large font size */
+    font-weight: 800;       /* Extra bold */
+    letter-spacing: 3px;    /* Space between letters */
+}
+
+/* The list of navigation links (Home, Men, Women, etc.) */
+.nav-links {
+    list-style: none;       /* Removes bullet points from the list */
+    display: flex;          /* Arranges links in a row using Flexbox */
+    gap: 30px;              /* Adds 30px space between each link */
+}
+
+/* Each link <a> inside the nav */
+.nav-links li a {
+    color: #ffffff;             /* White text */
+    text-decoration: none;      /* Removes the underline from links */
+    font-size: 15px;            /* Text size */
+    font-weight: 500;           /* Medium thickness */
+    transition: color 0.3s;     /* Smooth color change when hovering */
+}
+
+/* When you hover over a nav link, it turns light gray */
+.nav-links li a:hover {
+    color: #aaaaaa;
+}
+
+/* The "active" class highlights the current page link */
+.nav-links li a.active {
+    color: #ffffff;
+    font-weight: 700;           /* Makes it bolder */
+    border-bottom: 2px solid #ffffff; /* White underline */
+    padding-bottom: 3px;        /* Space between text and underline */
+}
+
+/* ===== HERO SECTION ===== */
+/* The big banner area below the navbar */
+.hero {
+    padding: 80px 0;        /* 80px space top and bottom */
+    background-color: #f5f5f5; /* Light gray background */
+}
+
+/* Flexbox layout for hero - puts text on left, image on right */
+.hero-container {
+    display: flex;          /* Enables Flexbox */
+    align-items: center;    /* Centers items vertically */
+    justify-content: space-between; /* Pushes text left, image right */
+    gap: 40px;              /* 40px gap between text and image */
+}
+
+/* Left side: text content */
+.hero-text {
+    flex: 1;                /* Takes up 1 part of available space */
+}
+
+/* Small text above the main heading */
+.hero-subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #888888;         /* Gray color */
+    letter-spacing: 4px;    /* Lots of space between letters */
+    margin-bottom: 10px;
+}
+
+/* The big "JUST DO IT." heading */
+.hero-title {
+    font-size: 64px;        /* Very large text */
+    font-weight: 800;       /* Extra bold */
+    line-height: 1.1;       /* Tighter line spacing for big text */
+    margin-bottom: 20px;
+    color: #000000;
+}
+
+/* The paragraph below the heading */
+.hero-description {
+    font-size: 16px;
+    color: #555555;         /* Medium gray */
+    margin-bottom: 30px;
+    max-width: 500px;       /* Keeps text from stretching too wide */
+}
+
+/* Container for the two buttons */
+.hero-buttons {
+    display: flex;          /* Places buttons side by side */
+    gap: 15px;              /* 15px space between buttons */
+}
+
+/* ===== BUTTONS ===== */
+/* Base button styles - shared by both buttons */
+.btn {
+    display: inline-block;  /* Allows padding and width/height */
+    padding: 14px 32px;     /* Space inside the button */
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;  /* Removes underline */
+    border-radius: 30px;    /* Makes the button rounded */
+    transition: all 0.3s;   /* Smooth hover effect */
+    cursor: pointer;        /* Shows pointer cursor on hover */
+}
+
+/* Primary button - solid black background */
+.btn-primary {
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #000000; /* Black border */
+}
+
+/* When hovering over the primary button, it becomes slightly less dark */
+.btn-primary:hover {
+    background-color: #333333;
+    border-color: #333333;
+}
+
+/* Secondary button - transparent with black border */
+.btn-secondary {
+    background-color: transparent;
+    color: #000000;
+    border: 2px solid #000000;
+}
+
+/* When hovering over the secondary button, it fills with black */
+.btn-secondary:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Right side: the shoe image */
+.hero-image {
+    flex: 1;                /* Takes up 1 part of available space */
+    text-align: center;     /* Centers the image */
+}
+
+/* Makes the image responsive and not too big */
+.hero-image img {
+    max-width: 100%;        /* Image shrinks to fit its container */
+    height: auto;           /* Keeps the image proportions */
+    width: 450px;           /* Default width */
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15)); /* Soft shadow behind image */
+}
+
+/* ===== FEATURED SHOES SECTION ===== */
+/* Section with the three shoe cards */
+.featured {
+    padding: 80px 0;
+    background-color: #ffffff;
+}
+
+/* Section heading like "Featured Shoes" */
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;     /* Centers the text */
+    margin-bottom: 8px;
+}
+
+/* Small text below the section title */
+.section-subtitle {
+    font-size: 16px;
+    color: #777777;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* Flexbox container for the three cards */
+.cards-container {
+    display: flex;          /* Arranges cards in a row */
+    justify-content: center; /* Centers the cards */
+    gap: 30px;              /* 30px space between cards */
+    flex-wrap: wrap;        /* Cards wrap to next line on small screens */
+}
+
+/* Individual card styling */
+.card {
+    background-color: #ffffff;
+    border-radius: 16px;    /* Rounded corners */
+    overflow: hidden;       /* Hides anything that spills outside the card */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Soft shadow around the card */
+    width: 320px;           /* Fixed width for each card */
+    transition: box-shadow 0.3s; /* Smooth shadow change on hover */
+}
+
+/* Card shadow gets slightly bigger when you hover */
+.card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* The image area inside the card */
+.card-image {
+    background-color: #f5f5f5; /* Light gray background behind the shoe */
+    padding: 30px;
+    text-align: center;
+}
+
+/* Makes the shoe image inside the card fit nicely */
+.card-image img {
+    max-width: 100%;
+    height: auto;
+    width: 200px;
+}
+
+/* The text content area of the card */
+.card-content {
+    padding: 20px 25px 25px 25px; /* Space inside the card (top, right, bottom, left) */
+}
+
+/* Shoe name */
+.card-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Short description of the shoe */
+.card-desc {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 12px;
+}
+
+/* Price of the shoe */
+.card-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+}
+
+/* ===== FOOTER ===== */
+/* The bottom section of the page */
+.footer {
+    background-color: #000000; /* Black background */
+    padding: 40px 0;
+}
+
+/* Flexbox layout for footer content */
+.footer-container {
+    display: flex;              /* Arranges items in a row */
+    justify-content: space-between; /* Pushes links left, copyright right */
+    align-items: center;        /* Centers items vertically */
+}
+
+/* Social media links container */
+.social-links {
+    display: flex;
+    gap: 25px;                  /* Space between each social link */
+}
+
+/* Each social media link */
+.social-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+/* Social links turn gray on hover */
+.social-links a:hover {
+    color: #aaaaaa;
+}
+
+/* Copyright text */
+.copyright {
+    color: #888888;             /* Gray text */
+    font-size: 14px;
+}
+
+/* ===== RESPONSIVE DESIGN (MOBILE) ===== */
+/* These styles only apply when the screen is 768px wide or smaller */
+@media (max-width: 768px) {
+
+    /* Stack the nav logo and links vertically */
+    .nav-container {
+        flex-direction: column; /* Stacks items vertically */
+        gap: 15px;
+    }
+
+    /* Make nav links smaller and centered */
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;        /* Links wrap if they don't fit */
+        justify-content: center;
+    }
+
+    /* Stack hero text and image vertically */
+    .hero-container {
+        flex-direction: column; /* Image goes below text */
+        text-align: center;     /* Center all text */
+    }
+
+    /* Center the description text on mobile */
+    .hero-description {
+        margin: 0 auto 30px auto; /* Auto margins center it horizontally */
+    }
+
+    /* Center the buttons on mobile */
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    /* Make the main heading smaller on mobile */
+    .hero-title {
+        font-size: 40px;
+    }
+
+    /* Make the shoe image smaller on mobile */
+    .hero-image img {
+        width: 300px;
+    }
+
+    /* Stack footer content vertically on mobile */
+    .footer-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    /* Center social links on mobile */
+    .social-links {
+        justify-content: center;
+    }
+}
+
+/* ===== EXTRA SMALL SCREENS (phones under 480px) ===== */
+@media (max-width: 480px) {
+
+    /* Even smaller heading for very small phones */
+    .hero-title {
+        font-size: 32px;
+    }
+
+    /* Stack buttons vertically on very small screens */
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Make buttons full width on small screens */
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Smaller section title */
+    .section-title {
+        font-size: 28px;
+    }
+
+    /* Make cards full width on small screens */
+    .card {
+        width: 100%;
+    }
+}
